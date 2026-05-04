@@ -1,0 +1,212 @@
+﻿Data Analytics-I Viva Preparation Notes (Linear Regression using Boston Housing Dataset)
+1. What is Data Analytics?
+Definition:
+Data Analytics is the process of examining, cleaning, transforming, and modeling data to discover useful information, patterns, and support decision-making.
+Purpose:
+* Predict outcomes
+* Identify relationships
+* Solve real-world problems
+* Support business and research decisions
+2. What is Linear Regression?
+Definition:
+Linear Regression is a supervised machine learning algorithm used to predict a continuous numerical value based on one or more independent variables.
+Example:
+Predicting:
+* House Price
+* Salary
+* Marks
+* Sales
+3. Boston Housing Dataset
+Definition:
+A classic dataset containing housing-related information for Boston suburbs.
+Total Samples:
+506 rows
+Total Features:
+13 independent variables + 1 target variable (MEDV)
+Target:
+MEDV = Median value of owner-occupied homes (House Price)
+4. Features in Boston Housing Dataset
+CRIM → Crime rate by town
+ZN → Residential land zoned proportion
+INDUS → Non-retail business acres
+CHAS → Charles River dummy variable
+NOX → Nitric oxide concentration
+RM → Average number of rooms
+AGE → Age of property
+DIS → Distance to employment centers
+RAD → Accessibility to highways
+TAX → Property tax rate
+PTRATIO → Student-teacher ratio
+B → Proportion related demographic variable
+LSTAT → % lower status population
+MEDV → Median house price (Target)
+Viva:
+Q: What is the dependent variable here?
+Ans: MEDV (House Price)
+Q: What are independent variables?
+Ans: All housing features used to predict price.
+5. Why Linear Regression?
+Because:
+* House price is continuous
+* We want prediction
+* Relationship between variables can be approximated linearly
+6. Equation of Linear Regression
+For one variable:
+Y = mX + c
+For multiple variables:
+Y = b0 + b1X1 + b2X2 + ... + bnXn
+Where:
+Y = Predicted house price
+b0 = Intercept
+b1...bn = Coefficients
+X = Features
+Viva:
+Q: What is coefficient?
+Ans: It represents how much target changes when one feature changes by one unit.
+Q: What is intercept?
+Ans: Predicted value when all independent variables are zero.
+7. Types of Linear Regression
+Simple Linear Regression:
+One independent variable
+Multiple Linear Regression:
+Multiple independent variables
+Boston dataset uses:
+Multiple Linear Regression
+8. Steps in Practical
+1. Import libraries
+2. Load dataset
+3. Check missing values
+4. Split features (X) and target (Y)
+5. Train-test split
+6. Create Linear Regression model
+7. Train model
+8. Predict values
+9. Evaluate model
+9. Important Libraries
+Pandas:
+Data loading and preprocessing
+NumPy:
+Numerical operations
+Matplotlib:
+Visualization
+Scikit-learn:
+Model building
+Common Functions:
+train_test_split()
+LinearRegression()
+fit()
+predict()
+score()
+10. Train-Test Split
+Definition:
+Dividing data into:
+* Training Data (usually 80%)
+* Testing Data (usually 20%)
+Purpose:
+Train model on one part and test on unseen data.
+Viva:
+Q: Why not train on all data?
+Ans: To evaluate model performance on unseen data.
+11. Model Training
+fit()
+Used to train model by finding best-fit coefficients.
+12. Prediction
+predict()
+Used to estimate house prices for test data.
+13. Evaluation Metrics
+A) MAE (Mean Absolute Error)
+Average absolute difference between actual and predicted values
+Lower = Better
+B) MSE (Mean Squared Error)
+Squares errors before averaging
+Penalizes large errors more
+C) RMSE
+Square root of MSE
+Same unit as target
+D) R² Score (Coefficient of Determination)
+Range:
+0 to 1
+Closer to 1 = Better model
+Example:
+R² = 0.85 means 85% variance explained
+Viva:
+Q: Which metric is easiest to interpret?
+Ans: RMSE
+Q: Best R² score?
+Ans: Closer to 1
+14. Assumptions of Linear Regression
+Linearity:
+Relationship should be linear
+Independence:
+Observations independent
+Homoscedasticity:
+Constant variance of errors
+Normality:
+Residuals normally distributed
+No Multicollinearity:
+Independent variables should not be highly correlated
+Viva:
+Q: What is multicollinearity?
+Ans: Strong correlation among independent variables.
+15. Overfitting vs Underfitting
+Overfitting:
+Model memorizes training data, poor test performance
+Underfitting:
+Model too simple, poor overall performance
+16. Residuals
+Definition:
+Residual = Actual - Predicted
+Purpose:
+Check model error
+Good Model:
+Residuals randomly distributed
+17. Visualization
+Scatter Plot:
+Actual vs Predicted
+Regression Line:
+Shows linear trend
+18. Common Practical Mistakes
+* Forgetting target separation
+* Wrong train-test split
+* Ignoring missing values
+* Misinterpreting R²
+* Using categorical data without preprocessing
+19. Important Viva Questions
+Q1: What is Linear Regression?
+Ans: A predictive algorithm for continuous numerical values.
+Q2: Why Boston Housing Dataset?
+Ans: It is a standard dataset for house price prediction.
+Q3: What is target variable?
+Ans: MEDV
+Q4: Why use train_test_split()?
+Ans: To evaluate performance on unseen data.
+Q5: What is R² score?
+Ans: Proportion of variance explained by model.
+20. Advanced Viva Questions
+Q: What if R² is low?
+Ans: Model does not explain target well.
+Q: What does negative coefficient mean?
+Ans: As feature increases, target decreases.
+Q: Why scale data sometimes?
+Ans: To improve numerical stability.
+21. Real-Life Interpretation Examples
+RM coefficient positive:
+More rooms → Higher price
+LSTAT negative:
+Higher lower-status population → Lower price
+CRIM negative:
+Higher crime → Lower house price
+22. Golden Examiner Answers
+Why Linear Regression?
+Because house price is continuous and can be predicted from multiple numeric variables.
+Why evaluate model?
+To measure prediction accuracy and reliability.
+Why Boston dataset?
+Because it provides multiple real housing factors for regression analysis.
+Final Tip:
+If mam asks:
+“Why did you choose Linear Regression?”
+Best Answer:
+“I used Linear Regression because the target variable (house price) is continuous, and the model helps understand how multiple housing factors influence price.”
+Golden Viva Line:
+Linear Regression predicts house prices by establishing the best-fit relationship between housing features and target price, enabling accurate and interpretable predictive analysis.

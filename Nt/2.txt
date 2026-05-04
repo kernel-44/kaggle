@@ -1,0 +1,228 @@
+﻿Data Wrangling-II Viva Preparation Notes (Academic Performance Dataset)
+1. What is Data Wrangling-II?
+Definition:
+Data Wrangling-II focuses on advanced preprocessing techniques such as:
+* Handling missing values
+* Fixing inconsistencies
+* Detecting and treating outliers
+* Applying data transformations
+Purpose:
+To improve data quality, reliability, and statistical usefulness before analysis or machine learning.
+2. Academic Performance Dataset
+Definition:
+A student dataset containing academic-related variables such as:
+* Student Name
+* Gender
+* Age
+* Attendance (%)
+* Study Hours
+* Internal Marks
+* External Marks
+* Final Score
+* Grade
+Example:
+Some values may contain:
+* Missing attendance
+* Negative marks
+* Age inconsistency
+* Extremely high/low scores (outliers)
+3. Step 1 – Missing Values
+Definition:
+Missing values are blank, null, or NaN entries in the dataset.
+Detection Methods:
+df.isnull()
+df.isnull().sum()
+Why important?
+* Causes inaccurate analysis
+* May reduce model performance
+* Creates incomplete patterns
+Common Techniques to Handle Missing Values:
+A) Drop Missing Values
+Used when missing data is very small.
+Example:
+df.dropna()
+B) Fill Missing Values
+Used when data is valuable.
+For Numeric:
+* Mean
+* Median
+* Mode
+Example:
+df['Marks'].fillna(df['Marks'].mean())
+For Categorical:
+Mode is preferred.
+Viva:
+Q: Why use mean for missing values?
+Ans: Mean preserves average trend when data is symmetric.
+Q: When is median better than mean?
+Ans: Median is better when outliers are present.
+4. Inconsistencies in Data
+Definition:
+Incorrect, impossible, or inconsistent values.
+Examples:
+* Age = -5
+* Marks = 250/100
+* Gender = “M”, “Male”, “male”
+Handling Techniques:
+* Standardize labels
+* Replace invalid values
+* Set logical ranges
+Example:
+df['Gender'] = df['Gender'].replace(['male','M'],'Male')
+Viva:
+Q: What are inconsistencies?
+Ans: Values that violate expected format, logic, or domain rules.
+Q: Why clean inconsistencies?
+Ans: To maintain data accuracy and consistency.
+5. Step 2 – Outlier Detection
+Definition:
+Outliers are extreme values significantly different from the rest of the data.
+Examples:
+* Study Hours = 25 hours/day
+* Marks = 999
+Methods to Detect Outliers
+A) IQR Method (Interquartile Range)
+Formula:
+IQR = Q3 - Q1
+Lower Bound = Q1 - 1.5 × IQR
+Upper Bound = Q3 + 1.5 × IQR
+Values outside bounds are outliers.
+B) Z-Score Method
+Formula:
+Z = (X - Mean) / Std Dev
+If |Z| > 3 → Outlier
+Why Outliers Matter?
+* Distort averages
+* Affect machine learning
+* Mislead visualizations
+6. Handling Outliers
+A) Remove Outliers
+When clearly incorrect
+B) Cap/Floor (Winsorization)
+Replace extreme values with boundary values
+C) Median Replacement
+Useful when preserving row count
+Viva:
+Q: Why is IQR preferred?
+Ans: It is robust and less affected by extreme values.
+Q: Difference between outlier and inconsistency?
+Ans:
+* Outlier = Extreme but possible
+* Inconsistency = Invalid or illogical
+7. Step 3 – Data Transformation
+Definition:
+Changing data scale or distribution for better analysis.
+Purpose:
+* Reduce skewness
+* Improve normality
+* Linearize relationships
+* Better visualization
+Types of Transformations
+A) Min-Max Scaling
+Formula:
+X' = (X - Xmin) / (Xmax - Xmin)
+Range: 0 to 1
+Use:
+When comparing variables with different units.
+B) Standardization
+Formula:
+Z = (X - Mean) / Std Dev
+Use:
+When mean-centered scaling is needed.
+C) Log Transformation
+Formula:
+X' = log(X)
+Purpose:
+* Reduce right skewness
+* Normalize data
+* Convert exponential relation into linear
+Example:
+Study hours may be skewed if a few students study unusually long.
+D) Square Root Transformation
+Useful for moderate skewness.
+Viva:
+Q: Why use log transformation?
+Ans: To reduce skewness and make data more normally distributed.
+Q: What is skewness?
+Ans: Asymmetry in data distribution.
+Q: Why transform data?
+Ans: To improve statistical analysis and model assumptions.
+8. Variable Types in Academic Dataset
+Numerical:
+* Age
+* Attendance
+* Marks
+* Study Hours
+Categorical:
+* Gender
+* Grade
+9. Common Python Functions Used
+isnull() → Detect missing values
+sum() → Count missing values
+fillna() → Replace missing values
+dropna() → Remove missing rows
+describe() → Statistical summary
+replace() → Fix inconsistencies
+boxplot() → Visualize outliers
+quantile() → IQR calculation
+np.log() → Log transformation
+10. Boxplot
+Definition:
+A graphical method to detect outliers.
+Key Parts:
+* Median
+* Q1
+* Q3
+* Whiskers
+* Outliers as dots
+Viva:
+Q: Why use boxplot?
+Ans: It visually identifies spread and outliers quickly.
+11. Example Practical Flow
+1. Create dataset
+2. Check missing values
+3. Fill or remove missing values
+4. Detect inconsistencies
+5. Correct invalid data
+6. Detect outliers using IQR/boxplot
+7. Handle outliers
+8. Apply transformation
+9. Compare before vs after
+12. Important Viva Questions
+Q1: What is missing data?
+Ans: Data that is unavailable or blank.
+Q2: What is an outlier?
+Ans: A value significantly far from most observations.
+Q3: Why detect outliers?
+Ans: To prevent distortion in analysis.
+Q4: What is transformation?
+Ans: Changing data scale/distribution for better analysis.
+Q5: Why use log transformation?
+Ans: To reduce skewness and normalize data.
+13. Advanced Viva Questions
+Q: Why not always remove outliers?
+Ans: Some outliers may represent genuine important cases.
+Q: What is winsorization?
+Ans: Capping extreme values instead of deleting them.
+Q: Which is better for skewed data: mean or median?
+Ans: Median, because it is less affected by outliers.
+14. Common Mistakes
+* Ignoring null values
+* Treating all outliers as errors
+* Using mean on skewed data
+* Transforming without justification
+* Not checking data after cleaning
+15. Golden Examiner Answers
+Why do we handle missing values?
+Because incomplete data affects accuracy and analysis.
+Why detect outliers?
+Because extreme values can distort statistical results.
+Why transform data?
+To improve scale, reduce skewness, and satisfy model assumptions.
+Final Tip:
+When mam asks:
+“Why did you apply this transformation?”
+Best Answer:
+“I applied log/min-max transformation to improve data distribution, reduce skewness, and make analysis more reliable.”
+Golden Viva Line:
+Data Wrangling-II ensures academic data is clean, consistent, statistically reliable, and properly transformed for meaningful analysis.

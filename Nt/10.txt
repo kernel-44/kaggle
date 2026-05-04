@@ -1,0 +1,124 @@
+﻿Title
+Data Visualization and Analysis of Iris Dataset
+________________
+
+
+Objectives
+* To load and understand a real-world dataset (Iris dataset).
+* To identify features and their data types.
+* To visualize feature distributions using histograms.
+* To analyze data spread and detect outliers using boxplots.
+* To compare distributions of different features.
+________________
+
+
+Theory
+1. Introduction to Data Visualization
+Data Visualization is the graphical representation of data using plots, charts, and graphs. It helps in:
+* Understanding patterns and trends
+* Identifying anomalies (outliers)
+* Making data-driven decisions
+Common visualization techniques include:
+* Histogram
+* Boxplot
+* Scatter plot
+________________
+
+
+2. Iris Dataset Overview
+The Iris Dataset is a famous dataset used in data science and machine learning.
+It contains 150 samples of iris flowers belonging to three species:
+* Setosa
+* Versicolor
+* Virginica
+Each sample has 4 features:
+* Sepal Length
+* Sepal Width
+* Petal Length
+* Petal Width
+________________
+
+
+3. Features and Their Types
+Feature Name
+	Type
+	Description
+	Sepal Length
+	Numeric
+	Length of sepal (cm)
+	Sepal Width
+	Numeric
+	Width of sepal (cm)
+	Petal Length
+	Numeric
+	Length of petal (cm)
+	Petal Width
+	Numeric
+	Width of petal (cm)
+	Species
+	Nominal
+	Flower category
+	* Numeric Data → Continuous values
+* Nominal Data → Categories without order
+________________
+
+
+4. Histogram
+ 
+ 
+ 
+4
+A Histogram is used to show the distribution of numerical data.
+Key Points:
+* X-axis → Feature values
+* Y-axis → Frequency
+* Shows:
+   * Data distribution (normal, skewed)
+   * Concentration of values
+   * Spread of data
+Inference:
+* Petal length & width show clear grouping (useful for classification).
+* Sepal features are more spread and overlapping.
+________________
+
+
+5. Boxplot
+ 
+ 
+ 
+5
+A Boxplot (Box-and-Whisker plot) summarizes data using:
+* Minimum
+* First Quartile (Q1)
+* Median
+* Third Quartile (Q3)
+* Maximum
+It helps to:
+* Understand data spread
+* Identify skewness
+* Detect outliers
+Outliers:
+* Points lying outside whiskers
+* Usually due to noise or rare observations
+________________
+
+
+6. Comparison of Distributions
+Observations:
+* Petal Length & Width
+   * Clearly separated distributions
+   * Less overlap → better for classification
+* Sepal Length & Width
+   * More overlapping
+   * Less discriminative
+Outliers:
+* Sepal width may contain some outliers
+* Petal features usually have fewer outliers
+________________
+
+
+7. Conclusion
+* Histograms help understand distribution patterns.
+* Boxplots help identify spread and outliers.
+* Petal features are more important for distinguishing species.
+* Visualization improves understanding of dataset before applying machine learning algorithms.

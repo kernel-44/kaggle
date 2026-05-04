@@ -1,0 +1,91 @@
+﻿Title
+Visualization of Age Distribution in Titanic Dataset using Boxplot
+________________
+
+
+Objectives
+* To analyze the distribution of passenger age in the Titanic dataset.
+* To compare age distribution across genders.
+* To study survival patterns with respect to age and gender.
+* To visualize data using boxplots for better understanding.
+________________
+
+
+Theory
+1. Introduction to Data Visualization
+Data Visualization is the process of representing data graphically to understand patterns, relationships, and trends. It helps in:
+* Identifying data distribution
+* Detecting outliers
+* Comparing different categories
+A boxplot is especially useful for comparing distributions across groups.
+________________
+
+
+2. Titanic Dataset Overview
+The Titanic Dataset is a well-known dataset used for data analysis and machine learning.
+It contains information about passengers aboard the RMS Titanic disaster, including:
+* Age
+* Gender (sex)
+* Survival status (survived or not)
+Important Columns Used:
+* age → Numeric (continuous variable)
+* sex → Categorical (male/female)
+* survived → Categorical (0 = No, 1 = Yes)
+________________
+
+
+3. Boxplot (Box-and-Whisker Plot)
+
+
+
+
+
+
+A boxplot summarizes the distribution of data using five key values:
+* Minimum
+* First Quartile (Q1)
+* Median
+* Third Quartile (Q3)
+* Maximum
+Components:
+* Box → Represents IQR (Q1 to Q3)
+* Median line → Middle value
+* Whiskers → Range of data
+* Outliers → Points outside whiskers
+________________
+
+
+4. Visualization Description
+In this practical:
+* X-axis → Gender (sex)
+* Y-axis → Age
+* Hue (grouping) → Survival (survived)
+This creates separate boxplots showing:
+* Male vs Female
+* Survived vs Not Survived
+________________
+
+
+5. Observations / Inference
+1. Age Distribution
+* Wide spread of ages in both male and female categories.
+* Median age differs slightly between groups.
+2. Survival Pattern
+* Females have higher survival rates compared to males.
+* Younger passengers (children) show higher survival chances.
+3. Gender-Based Analysis
+* Male passengers show more variability in age.
+* Female passengers have a more compact distribution.
+4. Outliers
+* Some extreme age values (very young or very old) appear as outliers.
+* Outliers indicate rare or unusual passenger ages.
+5. Overall Insight
+* Survival was influenced by both gender and age.
+* The policy “women and children first” is reflected in the data.
+________________
+
+
+6. Conclusion
+* Boxplots effectively compare distributions across categories.
+* The Titanic dataset shows clear survival differences based on gender and age.
+* Visualization helps in understanding real-world patterns before applying machine learning models.

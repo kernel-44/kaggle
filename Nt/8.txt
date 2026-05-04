@@ -1,0 +1,96 @@
+﻿Title
+Exploratory Data Analysis of Titanic Dataset using Seaborn and Histogram of Fare Distribution
+________________
+
+
+Objectives
+* To perform exploratory data analysis (EDA) on the Titanic dataset.
+* To identify patterns and relationships between different features.
+* To visualize the distribution of ticket fare using a histogram.
+* To understand how visualization helps in analyzing real-world datasets.
+________________
+
+
+Theory
+1. Introduction to Data Visualization
+Data Visualization is the graphical representation of data using plots such as histograms, bar charts, and boxplots. It helps in:
+* Understanding data distribution
+* Identifying trends and patterns
+* Detecting anomalies and outliers
+Exploratory Data Analysis (EDA) is the first step in data analysis where we summarize and visualize data to gain insights.
+________________
+
+
+2. Titanic Dataset Overview
+The Titanic Dataset contains information about passengers aboard the RMS Titanic disaster.
+Key Information:
+* Total rows: 891 passengers
+* Contains demographic and travel details
+Important Features:
+* fare → Ticket price (numeric)
+* age → Age of passenger
+* sex → Gender
+* class (pclass) → Passenger class
+* survived → Survival status
+________________
+
+
+3. Seaborn Library
+Seaborn is a Python visualization library built on top of Matplotlib.
+Advantages:
+* Easy to use
+* Attractive default styles
+* Supports statistical visualization
+It provides functions like:
+* histplot()
+* boxplot()
+* countplot()
+________________
+
+
+4. Histogram
+
+
+
+
+
+
+5
+A Histogram is used to represent the distribution of a numerical variable.
+Components:
+* X-axis → Fare values
+* Y-axis → Frequency (number of passengers)
+Purpose:
+* To understand how values are spread
+* To identify skewness
+* To detect outliers
+________________
+
+
+5. Fare Distribution Analysis
+Observations:
+* The fare distribution is highly right-skewed.
+* Most passengers paid low fares.
+* A few passengers paid very high fares, creating a long tail on the right side.
+Interpretation:
+* Indicates inequality in ticket pricing.
+* Higher fares are associated with higher passenger class.
+________________
+
+
+6. Pattern Identification using Seaborn
+Using Seaborn, we can identify patterns such as:
+* Survival rate based on gender
+* Survival based on passenger class
+* Relationship between age and survival
+These visualizations help in understanding:
+* Social and economic factors affecting survival
+* Data trends without complex calculations
+________________
+
+
+7. Conclusion
+* Histogram is useful for analyzing numerical data distribution.
+* Titanic fare data shows a skewed distribution with outliers.
+* Seaborn simplifies visualization and pattern detection.
+* EDA is an important step before applying machine learning algorithms.

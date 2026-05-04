@@ -1,0 +1,245 @@
+﻿# APACHE SPARK + SCALA SETUP ON NEW UBUNTU PC (FROM SCRATCH)
+# 1) CHECK JAVA
+java -version
+# IF JAVA NOT INSTALLED:
+sudo apt update
+sudo apt install openjdk-11-jdk -y
+java -version
+# 2) INSTALL SCALA
+sudo apt install scala -y
+scala -version
+# 3) DOWNLOAD APACHE SPARK
+cd ~
+wget https://archive.apache.org/dist/spark/spark-3.5.1/spark-3.5.1-bin-hadoop3.tgz
+# 4) EXTRACT SPARK
+tar -xvzf spark-3.5.1-bin-hadoop3.tgz
+mv spark-3.5.1-bin-hadoop3 spark
+# 5) SET ENVIRONMENT VARIABLES
+echo 'export SPARK_HOME=$HOME/spark' >> ~/.bashrc
+echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin' >> ~/.bashrc
+source ~/.bashrc
+# 6) VERIFY INSTALLATION
+spark-shell --version
+# -----------------------------------
+# RUN SIMPLE SCALA PROGRAM IN SPARK
+# -----------------------------------
+# OPEN SPARK SHELL
+spark-shell
+# PASTE THIS CODE INSIDE spark-shell:
+val data = Seq(10,20,30,40,50)
+val rdd = sc.parallelize(data)
+val sum = rdd.reduce(_+_)
+println("Sum = " + sum)
+# EXPECTED OUTPUT:
+# Sum = 150
+# EXIT SPARK SHELL
+:quit
+# -----------------------------------
+# QUICK EXAM VERSION
+# -----------------------------------
+spark-shell
+val nums = sc.parallelize(Array(1,2,3,4,5))
+println(nums.reduce(_+_))
+:quit
+# -----------------------------------
+# IF SPARK 3.5.1 DOWNLOAD FAILS
+# -----------------------------------
+wget https://archive.apache.org/dist/spark/spark-3.4.1/spark-3.4.1-bin-hadoop3.tgz
+tar -xvzf spark-3.4.1-bin-hadoop3.tgz
+mv spark-3.4.1-bin-hadoop3 spark
+========================================================
+APACHE SPARK + SCALA PRACTICAL NOTES / THEORY / VIVA
+========================================================
+--------------------------------------------------------
+1. WHAT IS APACHE SPARK?
+--------------------------------------------------------
+Apache Spark is an open-source distributed computing framework used for:
+- Big Data Processing
+- Fast Data Analytics
+- Machine Learning
+- Real-time Stream Processing
+- Large-scale data computation
+It processes data faster than Hadoop MapReduce because:
+- Spark uses in-memory computation
+- Reduces disk read/write operations
+--------------------------------------------------------
+2. FEATURES OF APACHE SPARK
+--------------------------------------------------------
+- Fast processing speed
+- In-memory computing
+- Distributed processing
+- Fault tolerance
+- Supports Scala, Python, Java, R
+- Easy integration with Hadoop
+--------------------------------------------------------
+3. WHAT IS SCALA?
+--------------------------------------------------------
+Scala stands for Scalable Language.
+- Object-Oriented + Functional Programming language
+- Native language for Apache Spark
+- Runs on JVM (Java Virtual Machine)
+Why Scala for Spark?
+- Spark is originally written in Scala
+- Better compatibility
+- High performance
+--------------------------------------------------------
+4. WHAT IS spark-shell?
+--------------------------------------------------------
+spark-shell is an interactive command-line interface used to run Scala code in Apache Spark.
+Command:
+spark-shell
+Purpose:
+- Test Spark code quickly
+- No need to create separate file
+- Useful in practical exams
+--------------------------------------------------------
+5. WHAT IS RDD?
+--------------------------------------------------------
+RDD = Resilient Distributed Dataset
+Definition:
+RDD is Spark’s basic distributed data structure that stores data across multiple nodes.
+Features:
+- Distributed
+- Immutable
+- Fault-tolerant
+- Parallel processing
+Example:
+val rdd = sc.parallelize(Array(1,2,3,4,5))
+--------------------------------------------------------
+6. COMMON RDD OPERATIONS
+--------------------------------------------------------
+1) parallelize()
+Converts normal collection into RDD
+Example:
+val rdd = sc.parallelize(Array(1,2,3))
+--------------------------------------------------------
+2) reduce()
+Combines all elements into one
+Example:
+rdd.reduce(_+_)
+--------------------------------------------------------
+3) map()
+Transforms each element
+Example:
+rdd.map(x => x*2)
+--------------------------------------------------------
+4) filter()
+Filters based on condition
+Example:
+rdd.filter(x => x>2)
+--------------------------------------------------------
+7. SIMPLE PROGRAM EXPLANATION
+--------------------------------------------------------
+Code:
+val data = Seq(10,20,30,40,50)
+val rdd = sc.parallelize(data)
+val sum = rdd.reduce(_+_)
+println(sum)
+Explanation:
+- Seq(...) creates sequence
+- parallelize converts sequence into RDD
+- reduce(_+_) adds all values
+- println displays output
+Output:
+150
+--------------------------------------------------------
+8. DIFFERENCE: HADOOP VS SPARK
+--------------------------------------------------------
+Hadoop:
+- Disk-based
+- Slower
+- Batch processing
+Spark:
+- Memory-based
+- Faster
+- Batch + Streaming
+--------------------------------------------------------
+9. ADVANTAGES OF SPARK
+--------------------------------------------------------
+- 100x faster than Hadoop (memory)
+- Easy API
+- Supports machine learning
+- Graph processing
+- Real-time analytics
+--------------------------------------------------------
+10. LIMITATIONS OF SPARK
+--------------------------------------------------------
+- High RAM usage
+- Expensive for huge memory needs
+- Complex cluster setup
+--------------------------------------------------------
+11. IMPORTANT COMMANDS
+--------------------------------------------------------
+Check Spark:
+spark-shell --version
+Open Spark:
+spark-shell
+Exit:
+:quit
+--------------------------------------------------------
+12. PRACTICAL CODE QUESTIONS
+--------------------------------------------------------
+Q1. Sum of numbers
+val nums = sc.parallelize(Array(1,2,3,4,5))
+println(nums.reduce(_+_))
+--------------------------------------------------------
+Q2. Find maximum number
+val nums = sc.parallelize(Array(10,50,30,70))
+println(nums.reduce((a,b) => if(a>b) a else b))
+--------------------------------------------------------
+Q3. Multiply each element by 2
+val nums = sc.parallelize(Array(1,2,3,4))
+println(nums.map(x => x*2).collect().mkString(","))
+--------------------------------------------------------
+Q4. Filter even numbers
+val nums = sc.parallelize(Array(1,2,3,4,5,6))
+println(nums.filter(x => x%2==0).collect().mkString(","))
+--------------------------------------------------------
+Q5. Count elements
+val nums = sc.parallelize(Array(1,2,3,4,5))
+println(nums.count())
+--------------------------------------------------------
+13. IMPORTANT VIVA QUESTIONS
+--------------------------------------------------------
+Q. What is Apache Spark?
+A. Apache Spark is a distributed data processing framework used for fast big data analytics.
+Q. Why is Spark faster than Hadoop?
+A. Because Spark uses in-memory computation while Hadoop uses disk storage.
+Q. What is Scala?
+A. Scala is Spark’s native programming language that supports object-oriented and functional programming.
+Q. What is RDD?
+A. RDD is Resilient Distributed Dataset, Spark’s core distributed data structure.
+Q. What does parallelize do?
+A. It converts a normal collection into distributed RDD.
+Q. What does reduce(_+_) mean?
+A. It adds all elements of the RDD.
+Q. What is spark-shell?
+A. spark-shell is an interactive shell for running Scala code in Spark.
+Q. Can Spark run without Hadoop?
+A. Yes, Spark can run independently.
+Q. Name Spark components.
+A.
+- Spark Core
+- Spark SQL
+- Spark Streaming
+- MLlib
+- GraphX
+--------------------------------------------------------
+14. EXAM TIPS
+--------------------------------------------------------
+- Remember spark-shell
+- Remember sc.parallelize
+- Remember reduce(_+_)
+- Know RDD full form
+- Know Spark vs Hadoop
+- Practice sum, max, filter
+--------------------------------------------------------
+15. SHORT MEMORY TRICK
+--------------------------------------------------------
+Spark = Fast
+Scala = Language
+RDD = Data
+parallelize = Create RDD
+reduce = Combine
+map = Transform
+filter = Select

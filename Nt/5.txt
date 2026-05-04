@@ -1,0 +1,204 @@
+﻿Data Analytics-II Viva Preparation Notes (Logistic Regression using Social_Network_Ads Dataset)
+1. What is Data Analytics-II?
+Definition:
+Data Analytics-II focuses on classification techniques used to predict categorical outcomes based on input features.
+Purpose:
+* Predict class labels
+* Solve yes/no problems
+* Analyze customer behavior
+* Support business decisions
+Example:
+* Purchased or Not Purchased
+* Spam or Not Spam
+* Disease or No Disease
+2. What is Logistic Regression?
+Definition:
+Logistic Regression is a supervised machine learning classification algorithm used when the target variable is categorical (usually binary).
+Example:
+* 0 = No Purchase
+* 1 = Purchase
+3. Why “Regression” if it is Classification?
+Because it calculates probability using a regression equation and then classifies output into categories.
+4. Social_Network_Ads Dataset
+Definition:
+A dataset containing customer details to predict whether a user purchases a product based on social network advertisement.
+Common Features:
+* User ID
+* Gender
+* Age
+* Estimated Salary
+* Purchased (Target)
+Target Variable:
+Purchased:
+0 → Not Purchased
+1 → Purchased
+Viva:
+Q: What is dependent variable?
+Ans: Purchased
+Q: Which features are commonly used?
+Ans: Age and Estimated Salary
+5. Why Logistic Regression?
+Because:
+* Output is binary
+* Predicts probability
+* Suitable for classification problems
+6. Logistic Regression Equation
+Linear form:
+z = b0 + b1X1 + b2X2 + ...
+Sigmoid Function:
+P = 1 / (1 + e^(-z))
+Purpose of Sigmoid Function:
+Converts output into probability between 0 and 1.
+Viva:
+Q: Why use sigmoid?
+Ans: To convert predictions into probabilities.
+Q: Decision threshold?
+Ans: Usually 0.5
+If probability > 0.5 → Class 1
+Else → Class 0
+7. Steps in Practical
+1. Import libraries
+2. Load dataset
+3. Select features and target
+4. Encode categorical data if needed
+5. Split into training and testing sets
+6. Feature scaling
+7. Train Logistic Regression model
+8. Predict values
+9. Build confusion matrix
+10. Calculate performance metrics
+8. Important Libraries
+Pandas:
+Dataset handling
+NumPy:
+Numerical calculations
+Matplotlib:
+Visualization
+Scikit-learn:
+Model training and metrics
+9. Feature Scaling
+Definition:
+Standardizing features so variables like salary and age are on similar scale.
+Methods:
+StandardScaler:
+Mean = 0
+Std = 1
+Viva:
+Q: Why scaling is important?
+Ans: Logistic Regression performs better when features are on similar scale.
+10. Confusion Matrix
+Definition:
+A table used to evaluate classification performance.
+Structure:
+            Predicted Yes   Predicted No
+Actual Yes TP FN
+Actual No FP TN
+Terms Explained:
+TP (True Positive):
+Correctly predicted positive
+TN (True Negative):
+Correctly predicted negative
+FP (False Positive):
+Incorrectly predicted positive
+FN (False Negative):
+Incorrectly predicted negative
+Viva:
+Q: What is FP?
+Ans: Model predicted Yes, but actual was No.
+Q: What is FN?
+Ans: Model predicted No, but actual was Yes.
+11. Accuracy
+Formula:
+Accuracy = (TP + TN) / Total
+Meaning:
+Overall correct predictions
+12. Error Rate
+Formula:
+Error Rate = (FP + FN) / Total
+Meaning:
+Overall incorrect predictions
+13. Precision
+Formula:
+Precision = TP / (TP + FP)
+Meaning:
+Out of predicted positives, how many were actually positive?
+14. Recall (Sensitivity)
+Formula:
+Recall = TP / (TP + FN)
+Meaning:
+Out of actual positives, how many were correctly identified?
+15. F1 Score (Optional but Useful)
+Formula:
+2 × (Precision × Recall) / (Precision + Recall)
+Viva:
+Q: Difference between Precision and Recall?
+Ans:
+* Precision focuses on prediction correctness
+* Recall focuses on capturing actual positives
+16. Decision Boundary
+Definition:
+A line/curve separating two classes.
+Example:
+Users above certain age + salary may purchase.
+17. Assumptions of Logistic Regression
+* Binary target
+* Independent observations
+* Low multicollinearity
+* Linear relationship between log-odds and variables
+18. Overfitting and Underfitting
+Overfitting:
+Too specific to training data
+Underfitting:
+Too simple to capture pattern
+19. Common Practical Mistakes
+* Not scaling features
+* Using irrelevant columns like User ID
+* Wrong target selection
+* Misreading confusion matrix
+* Ignoring class imbalance
+20. Important Python Functions
+train_test_split() → Split dataset
+StandardScaler() → Feature scaling
+LogisticRegression() → Model creation
+fit() → Train model
+predict() → Predict values
+confusion_matrix() → Confusion matrix
+21. Important Viva Questions
+Q1: What is Logistic Regression?
+Ans: A binary classification algorithm that predicts probability.
+Q2: Why not Linear Regression here?
+Ans: Because target is categorical, not continuous.
+Q3: What is sigmoid function?
+Ans: Converts output into probability between 0 and 1.
+Q4: What is confusion matrix?
+Ans: A performance table for classification results.
+Q5: Why scale features?
+Ans: To improve model performance.
+22. Advanced Viva Questions
+Q: Which is more important: Precision or Recall?
+Ans:
+Depends on problem:
+* Precision → False positives costly
+* Recall → False negatives costly
+Q: What if dataset is imbalanced?
+Ans: Accuracy alone may be misleading.
+23. Real-Life Example
+If predicting purchase:
+TP → Correctly identified buyer
+FP → Predicted buyer but not actual
+FN → Missed actual buyer
+TN → Correctly identified non-buyer
+24. Golden Examiner Answers
+Why Logistic Regression?
+Because target variable is binary (Purchased/Not Purchased).
+Why confusion matrix?
+Because it gives detailed classification performance beyond accuracy.
+Why feature scaling?
+Because features with different scales can affect model efficiency.
+Final Tip:
+If mam asks:
+“Why did you use Logistic Regression?”
+Best Answer:
+“I used Logistic Regression because the output variable is categorical (Purchased or Not Purchased), and this algorithm predicts probability for binary classification effectively.”
+Golden Viva Line:
+Logistic Regression classifies users by estimating purchase probability using input features, while confusion matrix metrics evaluate how accurately the model performs classification.

@@ -1,0 +1,229 @@
+﻿Data Wrangling-I Viva Preparation Notes (Theory + Practical Understanding)
+1. What is Data Wrangling?
+Definition:
+Data Wrangling (also called Data Preprocessing or Data Cleaning) is the process of collecting, cleaning, transforming, and organizing raw data into a structured format suitable for analysis or machine learning.
+Purpose:
+* Improve data quality
+* Remove inconsistencies
+* Handle missing values
+* Convert data into proper formats
+* Make data ready for analysis
+Real-life Example:
+Raw dataset may contain:
+* Missing values
+* Wrong data types
+* Duplicate records
+* Irrelevant columns
+Data wrangling makes it clean and usable.
+2. Steps in Data Wrangling
+Step 1: Import Required Libraries
+Common Libraries:
+Pandas:
+Used for:
+* Loading CSV files
+* DataFrame operations
+* Cleaning data
+NumPy:
+Used for:
+* Numerical operations
+* Handling arrays
+* Missing values (NaN)
+Scikit-learn.preprocessing:
+Used for:
+* Normalization
+* Standardization
+* Encoding categorical variables
+Viva Questions:
+Q: Why do we use pandas?
+Ans: Pandas provides DataFrame and Series structures for easy data manipulation, cleaning, filtering, and analysis.
+Q: Why use NumPy?
+Ans: NumPy is used for fast numerical computations and handling arrays efficiently.
+3. Open Source Dataset
+Definition:
+A publicly available dataset that can be downloaded from:
+* Kaggle
+* UCI Machine Learning Repository
+* Data.gov
+* GitHub datasets
+Example:
+Iris Dataset
+* Contains flower measurements
+* Features:
+   * Sepal Length
+   * Sepal Width
+   * Petal Length
+   * Petal Width
+   * Species
+Viva:
+Q: Why use open-source datasets?
+Ans: They are freely available, reliable, and useful for practice and research.
+4. Loading Dataset into Pandas DataFrame
+Method:
+pd.read_csv("file.csv")
+What is DataFrame?
+A 2D tabular structure with rows and columns.
+Viva:
+Q: Difference between Series and DataFrame?
+Ans:
+* Series = One-dimensional
+* DataFrame = Two-dimensional
+5. Data Preprocessing
+A) Missing Values
+Definition:
+Missing values are empty or null entries in a dataset.
+Detection:
+df.isnull()
+df.isnull().sum()
+Why important?
+Missing values can:
+* Reduce accuracy
+* Cause errors
+* Bias results
+Handling:
+* Remove rows/columns
+* Fill mean/median/mode
+Viva:
+Q: Difference between Null and NaN?
+Ans:
+* Null = Empty value
+* NaN = Not a Number (used in numeric columns)
+B) describe() Function
+Purpose:
+Provides summary statistics:
+* Mean
+* Median
+* Count
+* Standard deviation
+* Min
+* Max
+Viva:
+Q: Why use describe()?
+Ans: To understand distribution and summary of numerical data quickly.
+C) Variable Types
+Numerical:
+* Integer (Age, Marks)
+* Float (Height, Weight)
+Categorical:
+* Gender
+* City
+* Department
+Boolean:
+* True/False
+Viva:
+Q: What is a categorical variable?
+Ans: Variables representing categories or labels rather than numeric values.
+6. Data Dimensions
+df.shape returns:
+(rows, columns)
+Example:
+(150, 5)
+Viva:
+Q: What does shape tell us?
+Ans: Number of observations and features.
+7. Data Formatting
+Definition:
+Ensuring each column has the correct data type.
+Examples:
+* Age → int
+* Salary → float
+* Name → string
+Conversion:
+astype()
+Viva:
+Q: Why is data type conversion necessary?
+Ans: Incorrect types can cause analysis errors and wrong calculations.
+8. Data Normalization
+Definition:
+Scaling numeric values to a common range.
+Why?
+Large values can dominate smaller ones.
+A) Min-Max Normalization:
+Formula:
+X' = (X - Xmin) / (Xmax - Xmin)
+Range: 0 to 1
+B) Standardization:
+Formula:
+Z = (X - Mean) / Standard Deviation
+Mean = 0, Standard Deviation = 1
+Viva:
+Q: Difference between normalization and standardization?
+Ans:
+* Normalization scales between 0 and 1
+* Standardization centers data around mean 0
+9. Encoding Categorical Variables
+Machine learning models need numbers, not text.
+Label Encoding:
+Example:
+Male → 0
+Female → 1
+One-Hot Encoding:
+Color:
+Red Blue Green
+Becomes:
+* Red → [1,0,0]
+* Blue → [0,1,0]
+* Green → [0,0,1]
+Viva:
+Q: Why convert categorical to quantitative?
+Ans: Algorithms work on numerical data only.
+Q: Difference between Label Encoding and One-Hot Encoding?
+Ans:
+* Label Encoding assigns numbers
+* One-Hot creates separate binary columns
+10. Common Functions Summary
+head() → First 5 rows
+tail() → Last 5 rows
+info() → Column types
+describe() → Statistical summary
+shape → Dimensions
+isnull() → Missing values
+astype() → Type conversion
+11. Important Viva Questions
+Q1: What is data wrangling?
+Ans: Cleaning and transforming raw data into usable format.
+Q2: Why preprocessing is necessary?
+Ans: To improve data quality and model performance.
+Q3: What are missing values?
+Ans: Empty or unavailable data entries.
+Q4: What is normalization?
+Ans: Scaling values to a common range.
+Q5: What is a DataFrame?
+Ans: A table-like 2D data structure in pandas.
+12. Advanced Viva Questions
+Q: What happens if categorical variables are not encoded?
+Ans: Model may fail because algorithms require numerical input.
+Q: Why check info()?
+Ans: To inspect non-null counts and data types.
+Q: Which is better: dropping or filling missing values?
+Ans: Depends on dataset size and missing value importance.
+13. Practical Mistakes to Avoid
+* Forgetting import statements
+* Wrong file path
+* Ignoring null values
+* Not checking data types
+* Encoding before cleaning
+14. Short Practical Flow
+1. Import libraries
+2. Load dataset
+3. Inspect dataset
+4. Handle missing values
+5. Check data types
+6. Normalize numeric values
+7. Encode categorical values
+8. Final cleaned dataset
+15. One-Line Examiner Answers
+Why is data wrangling important?
+Because raw data is often incomplete, inconsistent, and unsuitable for direct analysis.
+What is normalization?
+It rescales numeric values to a standard range to improve analysis consistency.
+Why convert categorical data?
+Because machine learning algorithms require numerical input.
+Final Tip for Practical Viva:
+If mam asks:
+“Why did you use this function?”
+Answer format:
+“I used ___ function to ___ because ___.”
+Example:
+“I used isnull().sum() to identify missing values because incomplete data can affect analysis accuracy.”
+Golden Viva Line:
+Data wrangling improves data quality, consistency, and usability for analysis or machine learning.

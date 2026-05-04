@@ -1,0 +1,523 @@
+﻿HADOOP WORDCOUNT SETUP ON UBUNTU (FROM SCRATCH)
+=========================
+STEP 1: SYSTEM UPDATE
+=========================
+sudo apt update
+=========================
+STEP 2: INSTALL JAVA 11 + WGET
+=========================
+sudo apt install openjdk-11-jdk wget -y
+=========================
+STEP 3: SET JAVA 11 AS DEFAULT
+=========================
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+(Select Java 11 option number for both)
+=========================
+STEP 4: VERIFY JAVA
+=========================
+java -version
+javac -version
+=========================
+STEP 5: DOWNLOAD HADOOP
+=========================
+wget https://downloads.apache.org/hadoop/common/hadoop-3.4.1/hadoop-3.4.1.tar.gz
+=========================
+STEP 6: EXTRACT HADOOP
+=========================
+tar -xvzf hadoop-3.4.1.tar.gz
+sudo mv hadoop-3.4.1 /usr/local/hadoop
+=========================
+STEP 7: CONFIGURE BASHRC
+=========================
+nano ~/.bashrc
+(Add these lines at bottom)
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+export HADOOP_HOME=/usr/local/hadoop
+export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib/native"
+(Save: CTRL+X → Y → ENTER)
+=========================
+STEP 8: RELOAD BASHRC
+=========================
+source ~/.bashrc
+=========================
+STEP 9: CONFIGURE HADOOP JAVA PATH
+=========================
+nano /usr/local/hadoop/etc/hadoop/hadoop-env.sh
+(Add this line at bottom)
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+(Save: CTRL+X → Y → ENTER)
+=========================
+STEP 10: VERIFY HADOOP
+=========================
+hadoop version
+=========================
+WORDCOUNT PROJECT
+=========================
+STEP 11:
+mkdir WordCount
+cd WordCount
+STEP 12:
+nano WordCount.java
+(Paste Java WordCount code)
+STEP 13:
+nano input.txt
+(Sample Input)
+hello world
+hello hadoop
+world hadoop hello
+STEP 14:
+mkdir classes
+STEP 15:
+javac -classpath `hadoop classpath` -d classes WordCount.java
+STEP 16:
+jar -cvf wordcount.jar -C classes/ .
+STEP 17:
+hadoop jar wordcount.jar WordCount input.txt output
+STEP 18:
+cat output/part-r-00000
+=========================
+EXPECTED OUTPUT
+=========================
+hadoop 2
+hello 3
+world 2
+=========================
+IF OUTPUT FOLDER EXISTS
+=========================
+rm -r output
+Run again:
+hadoop jar wordcount.jar WordCount input.txt output
+Theory:-
+HADOOP WORDCOUNT PRACTICAL – THEORY + VIVA NOTES
+==================================================
+1. WHAT IS HADOOP?
+==================================================
+Hadoop is an open-source framework used for storing and processing large datasets
+across multiple computers in a distributed environment.
+Main purpose:
+- Big Data storage
+- Parallel processing
+- Fault tolerance
+- Scalability
+Created by:
+- Apache Software Foundation
+==================================================
+2. CORE COMPONENTS OF HADOOP
+==================================================
+A) HDFS (Hadoop Distributed File System)
+- Stores huge files across multiple machines
+- Breaks data into blocks
+- Default block size is large (128 MB typically)
+- Fault tolerant using replication
+B) MapReduce
+- Programming model for processing data in parallel
+- Splits task into:
+  1. Map
+  2. Reduce
+C) YARN (Yet Another Resource Negotiator)
+- Manages resources
+- Schedules jobs
+==================================================
+3. WHAT IS MAPREDUCE?
+==================================================
+MapReduce is a distributed programming model used to process large datasets.
+Two phases:
+A) MAP PHASE:
+- Input data is split
+- Each mapper processes part of data
+- Converts input into key-value pairs
+B) REDUCE PHASE:
+- Groups same keys
+- Performs aggregation
+- Produces final output
+==================================================
+4. WORDCOUNT PROBLEM STATEMENT
+==================================================
+Count how many times each word appears in a text file.
+Example Input:
+hello world
+hello hadoop
+Mapper Output:
+(hello,1)
+(world,1)
+(hello,1)
+(hadoop,1)
+Reducer Output:
+(hello,2)
+(world,1)
+(hadoop,1)
+==================================================
+5. FLOW OF WORDCOUNT
+==================================================
+Input File
+   ↓
+Input Split
+   ↓
+Mapper
+   ↓
+Shuffle and Sort
+   ↓
+Reducer
+   ↓
+Final Output
+==================================================
+6. KEY HADOOP CLASSES USED
+==================================================
+Configuration:
+- Stores Hadoop configuration settings
+Job:
+- Creates and manages MapReduce job
+Mapper:
+- Processes input and emits intermediate key-value pairs
+Reducer:
+- Aggregates values for same key
+Text:
+- Hadoop data type for strings
+IntWritable:
+- Hadoop data type for integers
+Path:
+- Represents file path
+==================================================
+7. IMPORTANT METHODS
+==================================================
+map():
+- Reads line
+- Splits into words
+- Emits (word,1)
+reduce():
+- Receives all counts for a word
+- Adds them
+- Emits final total
+==================================================
+8. WHY COMBINER IS USED?
+==================================================
+Combiner acts like mini-reducer at mapper side.
+Purpose:
+- Reduces data transfer
+- Improves efficiency
+- Saves network bandwidth
+In WordCount:
+Combiner performs local word counting before reducer
+==================================================
+9. LOCAL/STANDALONE MODE
+==================================================
+Standalone mode:
+- Runs Hadoop on single machine
+- No HDFS cluster required
+- Best for learning/testing
+Used because:
+- Easy setup
+- Good for college practicals
+==================================================
+10. ADVANTAGES OF HADOOP
+==================================================
+- Open source
+- Scalable
+- Fault tolerant
+- Distributed storage
+- Parallel processing
+- Cost effective
+==================================================
+11. LIMITATIONS OF HADOOP
+==================================================
+- High latency
+- Not ideal for real-time processing
+- Complex setup
+- MapReduce slower for iterative tasks
+==================================================
+12. COMMON VIVA QUESTIONS
+==================================================
+Q1. What is Hadoop?
+Ans:
+Hadoop is an Apache framework used for distributed storage and parallel
+processing of large datasets.
+Q2. What is HDFS?
+Ans:
+HDFS is Hadoop Distributed File System used to store large data across
+multiple nodes.
+Q3. What is MapReduce?
+Ans:
+MapReduce is a programming model that processes big data using Mapper
+and Reducer phases.
+Q4. Difference between Mapper and Reducer?
+Ans:
+Mapper converts input into key-value pairs.
+Reducer aggregates values of same key.
+Q5. What is Combiner?
+Ans:
+Combiner is an optional local reducer that minimizes data transfer.
+Q6. Why IntWritable instead of int?
+Ans:
+Hadoop uses Writable classes for serialization in distributed processing.
+Q7. Why Text instead of String?
+Ans:
+Text is Hadoop’s serializable string data type.
+Q8. What is Shuffle and Sort?
+Ans:
+Intermediate process where Hadoop groups same keys before reducer.
+Q9. Why use local mode?
+Ans:
+For testing and learning on single machine.
+Q10. Output of WordCount?
+Ans:
+Each unique word with its total frequency.
+==================================================
+13. IMPORTANT EXAM KEYWORDS
+==================================================
+- Distributed Computing
+- Big Data
+- HDFS
+- Mapper
+- Reducer
+- Combiner
+- Shuffle and Sort
+- Key-Value Pair
+- Scalability
+- Fault Tolerance
+==================================================
+14. ONE-LINE DEFINITIONS
+==================================================
+Hadoop:
+Framework for distributed storage and processing.
+Mapper:
+Produces intermediate key-value pairs.
+Reducer:
+Aggregates mapper output.
+HDFS:
+Distributed storage system.
+Combiner:
+Local reducer.
+==================================================
+15. MEMORY TRICK
+==================================================
+MAP = Divide + Emit
+REDUCE = Combine + Finalize
+==================================================
+16. PRACTICAL OUTPUT UNDERSTANDING
+==================================================
+Input:
+hello hello world
+Output:
+hello 2
+world 1
+==================================================
+17. FINAL VIVA TIP
+==================================================
+If examiner asks:
+“How does WordCount work?”
+Answer:
+First, Mapper reads input text and emits each word as (word,1).
+Then Hadoop performs shuffle and sort to group same words.
+Finally, Reducer sums all counts and gives total occurrences of each word.
+==================================================
+18. CODE-RELATED VIVA QUESTIONS (VERY IMPORTANT)
+==================================================
+Q1. Why do we extend Mapper<Object, Text, Text, IntWritable>?
+Ans:
+Mapper class requires:
+- Input Key = Object (line offset)
+- Input Value = Text (line content)
+- Output Key = Text (word)
+- Output Value = IntWritable (count)
+Syntax:
+Mapper<InputKey, InputValue, OutputKey, OutputValue>
+--------------------------------------------------
+Q2. What does:
+private final static IntWritable one = new IntWritable(1);
+mean?
+Ans:
+This creates a constant value “1” for each word occurrence.
+Every time a word is found, mapper emits:
+(word,1)
+--------------------------------------------------
+Q3. Why use StringTokenizer?
+Ans:
+StringTokenizer splits each line into individual words based on spaces.
+Example:
+"hello world hello"
+becomes:
+hello
+world
+hello
+--------------------------------------------------
+Q4. What does:
+word.set(itr.nextToken());
+do?
+Ans:
+It stores the next word token into Hadoop Text object.
+--------------------------------------------------
+Q5. What does:
+context.write(word, one);
+do?
+Ans:
+Sends mapper output as key-value pair.
+Example:
+hello → 1
+--------------------------------------------------
+Q6. Why is IOException and InterruptedException used?
+Ans:
+IOException:
+Handles file read/write errors
+InterruptedException:
+Handles interruption during Hadoop task execution
+--------------------------------------------------
+Q7. Why do we extend Reducer<Text, IntWritable, Text, IntWritable>?
+Ans:
+Reducer receives:
+Key = word
+Values = multiple counts
+Outputs:
+(word,total)
+--------------------------------------------------
+Q8. What does:
+for (IntWritable val : values)
+mean?
+Ans:
+Loops through all counts of a word.
+Example:
+hello → [1,1,1]
+--------------------------------------------------
+Q9. What does:
+sum += val.get();
+do?
+Ans:
+Extracts integer value from IntWritable and adds it.
+--------------------------------------------------
+Q10. Why:
+result.set(sum);
+Ans:
+Stores final sum inside Hadoop IntWritable object.
+--------------------------------------------------
+Q11. What does:
+Job job = Job.getInstance(conf, "word count");
+do?
+Ans:
+Creates a new Hadoop job named “word count”.
+--------------------------------------------------
+Q12. Why:
+job.setJarByClass(WordCount.class);
+Ans:
+Tells Hadoop which class contains main method and JAR execution point.
+--------------------------------------------------
+Q13. Why setMapperClass()?
+Ans:
+Registers mapper logic.
+--------------------------------------------------
+Q14. Why setReducerClass()?
+Ans:
+Registers reducer logic.
+--------------------------------------------------
+Q15. Why setCombinerClass()?
+Ans:
+Optimizes by reducing intermediate data before reducer.
+--------------------------------------------------
+Q16. Why:
+job.setOutputKeyClass(Text.class);
+job.setOutputValueClass(IntWritable.class);
+Ans:
+Defines final output data types.
+--------------------------------------------------
+Q17. What does:
+FileInputFormat.addInputPath(job, new Path(args[0]));
+mean?
+Ans:
+Takes first command line argument as input file path.
+--------------------------------------------------
+Q18. What does:
+FileOutputFormat.setOutputPath(job, new Path(args[1]));
+mean?
+Ans:
+Takes second command line argument as output folder path.
+--------------------------------------------------
+Q19. Why:
+System.exit(job.waitForCompletion(true) ? 0 : 1);
+Ans:
+Runs job and exits:
+0 = Success
+1 = Failure
+--------------------------------------------------
+Q20. Why output folder should not already exist?
+Ans:
+Hadoop prevents accidental overwrite.
+Existing folder causes error.
+Fix:
+rm -r output
+==================================================
+19. COMMAND-RELATED QUESTIONS
+==================================================
+Q1. Why compile with:
+javac -classpath `hadoop classpath` -d classes WordCount.java
+Ans:
+Includes Hadoop libraries during compilation.
+--------------------------------------------------
+Q2. Why create JAR?
+Ans:
+Hadoop executes Java programs as JAR packages.
+--------------------------------------------------
+Q3. Why:
+jar -cvf wordcount.jar -C classes/ .
+Ans:
+Packages compiled classes into executable JAR.
+--------------------------------------------------
+Q4. What does:
+hadoop jar wordcount.jar WordCount input.txt output
+mean?
+Ans:
+- wordcount.jar = program
+- WordCount = main class
+- input.txt = input file
+- output = output directory
+==================================================
+20. ERROR-BASED QUESTIONS
+==================================================
+Q1. Error:
+ClassNotFoundException
+Ans:
+Wrong class name or JAR issue
+--------------------------------------------------
+Q2. Error:
+Output directory already exists
+Ans:
+Delete output folder first
+--------------------------------------------------
+Q3. Error:
+JAVA_HOME not set
+Ans:
+Set JAVA_HOME in hadoop-env.sh
+==================================================
+21. PRACTICAL CODE FLOW EXPLANATION
+==================================================
+1. User gives input text file
+2. Hadoop reads line by line
+3. Mapper splits words
+4. Mapper emits (word,1)
+5. Shuffle groups same words
+6. Reducer adds counts
+7. Final word frequency output generated
+==================================================
+22. MOST IMPORTANT CODE LINES TO REMEMBER
+==================================================
+Mapper Output:
+context.write(word, one);
+Reducer Sum:
+sum += val.get();
+Job Run:
+job.waitForCompletion(true);
+==================================================
+23. IF EXAMINER ASKS:
+“Why Hadoop uses Text and IntWritable?”
+==================================================
+Answer:
+Because Hadoop framework requires serializable Writable data types for
+distributed communication instead of normal Java String and int.
+==================================================
+24. FINAL MASTER QUESTION
+==================================================
+Q: Explain your WordCount code in short.
+Ans:
+The program uses Mapper to tokenize input text into words and emit each
+word with count 1. Hadoop then groups identical words using shuffle and
+sort. Reducer sums all values for each word and outputs total occurrences.

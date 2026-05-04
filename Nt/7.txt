@@ -1,0 +1,114 @@
+﻿Title
+Text Preprocessing and TF-IDF Representation in Text Analytics
+________________
+
+
+Objectives
+* To understand basic concepts of Text Analytics.
+* To perform document preprocessing techniques such as tokenization, POS tagging, stop word removal, stemming, and lemmatization.
+* To convert textual data into numerical form using Term Frequency (TF) and Inverse Document Frequency (IDF).
+* To prepare text data for further analysis and machine learning tasks.
+________________
+
+
+Theory
+1. Introduction to Text Analytics
+Text Analytics (also known as Natural Language Processing) is the process of extracting meaningful information from textual data.
+It is widely used in:
+* Sentiment analysis
+* Chatbots
+* Search engines
+* Document classification
+Since text is unstructured, it must be converted into a structured format before analysis.
+________________
+
+
+2. Document Preprocessing Techniques
+Preprocessing is an essential step to clean and normalize text data.
+2.1 Tokenization
+Tokenization is the process of breaking text into smaller units called tokens (words or sentences).
+Example:
+Sentence → “Text analytics is important”
+Tokens → [Text, analytics, is, important]
+________________
+
+
+2.2 Part-of-Speech (POS) Tagging
+POS tagging assigns grammatical labels to each word such as:
+* Noun (NN)
+* Verb (VB)
+* Adjective (JJ)
+It helps in understanding the structure and meaning of the sentence.
+________________
+
+
+2.3 Stop Words Removal
+Stop words are commonly used words that do not carry significant meaning.
+Examples:
+is, the, and, in, of
+Removing them reduces noise and improves model efficiency.
+________________
+
+
+2.4 Stemming
+Stemming reduces words to their root form by removing suffixes.
+Examples:
+* playing → play
+* running → run
+It may not always produce meaningful words but is computationally efficient.
+________________
+
+
+2.5 Lemmatization
+Lemmatization converts words into their base (dictionary) form using linguistic rules.
+Examples:
+* better → good
+* running → run
+It is more accurate than stemming but computationally expensive.
+________________
+
+
+3. Text Representation
+After preprocessing, text must be converted into numerical form.
+________________
+
+
+3.1 Term Frequency (TF)
+Term Frequency measures how frequently a word appears in a document.
+Formula:
+TF(t)=Number of times term t appears in documentTotal number of terms in documentTF(t) = \frac{\text{Number of times term } t \text{ appears in document}}{\text{Total number of terms in document}}TF(t)=Total number of terms in documentNumber of times term t appears in document​
+________________
+3.2 Inverse Document Frequency (IDF)
+IDF measures how important a word is across all documents.
+Formula:
+IDF(t)=log⁡(Ndf(t))IDF(t) = \log \left( \frac{N}{df(t)} \right)IDF(t)=log(df(t)N​)
+Where:
+* NNN = Total number of documents
+* df(t)df(t)df(t) = Number of documents containing term ttt
+________________
+
+
+3.3 TF-IDF
+TF-IDF is a statistical measure used to evaluate the importance of a word in a document relative to a collection of documents.
+Formula:
+TF-IDF(t)=TF(t)×IDF(t)TF\text{-}IDF(t) = TF(t) \times IDF(t)TF-IDF(t)=TF(t)×IDF(t)
+Key Idea:
+* High TF → word appears frequently in a document
+* High IDF → word is rare across documents
+* High TF-IDF → important word
+________________
+
+
+4. Applications of TF-IDF
+* Document classification
+* Information retrieval
+* Keyword extraction
+* Search engines
+________________
+
+
+5. Conclusion
+* Text preprocessing is essential to clean and standardize textual data.
+* Tokenization, POS tagging, stop word removal, stemming, and lemmatization improve text quality.
+* TF-IDF converts text into numerical form for machine learning models.
+* Text Analytics plays a vital role in extracting insights from unstructured data.

@@ -1,0 +1,118 @@
+﻿Title
+Implementation of Naïve Bayes Classification on Iris Dataset with Performance Evaluation
+________________
+
+
+Objectives
+* To implement the Naïve Bayes classification algorithm on the Iris dataset.
+* To classify data into different categories based on feature values.
+* To evaluate model performance using a confusion matrix.
+* To compute metrics such as Accuracy, Error Rate, Precision, and Recall.
+________________
+
+
+Theory
+1. Introduction to Classification
+Classification is a supervised learning technique used to assign data into predefined categories.
+Example:
+* Email → Spam / Not Spam
+* Flower → Setosa / Versicolor / Virginica
+________________
+
+
+2. Naïve Bayes Algorithm
+Naïve Bayes is a probabilistic classification algorithm based on Bayes' Theorem.
+Key Assumption:
+* All features are independent of each other (naïve assumption).
+________________
+
+
+3. Bayes’ Theorem
+The probability of a class given features is calculated as:
+P(C∣X)=P(X∣C)⋅P(C)P(X)P(C|X) = \frac{P(X|C)\cdot P(C)}{P(X)}P(C∣X)=P(X)P(X∣C)⋅P(C)​
+Where:
+* P(C∣X)P(C|X)P(C∣X) → Posterior probability
+* P(X∣C)P(X|C)P(X∣C) → Likelihood
+* P(C)P(C)P(C) → Prior probability
+* P(X)P(X)P(X) → Evidence
+________________
+
+
+4. Iris Dataset Overview
+The Iris Dataset contains:
+* 150 samples
+* 3 classes: Setosa, Versicolor, Virginica
+* 4 features:
+   * Sepal Length
+   * Sepal Width
+   * Petal Length
+   * Petal Width
+It is widely used for classification problems.
+________________
+
+
+5. Confusion Matrix
+
+
+
+
+
+
+5
+A confusion matrix is a table used to evaluate classification performance.
+Components:
+* TP (True Positive) → Correctly predicted positive
+* TN (True Negative) → Correctly predicted negative
+* FP (False Positive) → Incorrectly predicted positive
+* FN (False Negative) → Incorrectly predicted negative
+________________
+
+
+6. Performance Metrics
+1. Accuracy
+Accuracy=TP+TNTP+TN+FP+FNAccuracy = \frac{TP + TN}{TP + TN + FP + FN}Accuracy=TP+TN+FP+FNTP+TN​
+→ Overall correctness of model
+________________
+
+
+2. Error Rate
+Error Rate=1−AccuracyError\ Rate = 1 - AccuracyError Rate=1−Accuracy
+→ Proportion of incorrect predictions
+________________
+
+
+3. Precision
+Precision=TPTP+FPPrecision = \frac{TP}{TP + FP}Precision=TP+FPTP​
+→ How many predicted positives are correct
+________________
+
+
+4. Recall (Sensitivity)
+Recall=TPTP+FNRecall = \frac{TP}{TP + FN}Recall=TP+FNTP​
+→ How many actual positives are correctly identified
+________________
+
+
+7. Working of Naïve Bayes
+Steps involved:
+1. Load dataset
+2. Split data into training and testing sets
+3. Train Naïve Bayes model
+4. Predict class labels
+5. Generate confusion matrix
+6. Calculate performance metrics
+________________
+
+
+8. Advantages of Naïve Bayes
+* Simple and fast
+* Works well with small datasets
+* Performs well for classification problems
+________________
+
+
+9. Conclusion
+* Naïve Bayes is an efficient classification algorithm based on probability.
+* Confusion matrix helps in evaluating model performance.
+* Metrics like accuracy, precision, and recall provide deeper insight into model effectiveness.
+* The Iris dataset is ideal for understanding classification concepts.

@@ -1,0 +1,229 @@
+﻿Descriptive Statistics Viva Preparation Notes (Measures of Central Tendency and Variability)
+1. What is Descriptive Statistics?
+Definition:
+Descriptive Statistics is the branch of statistics used to summarize, organize, and describe the main features of a dataset.
+Purpose:
+* Simplify large data
+* Understand patterns
+* Compare groups
+* Identify spread and variation
+* Support decision-making
+2. Types of Descriptive Statistics
+A) Measures of Central Tendency
+These describe the center or average value of data.
+Mean:
+Arithmetic average of all observations.
+Formula:
+Mean = Sum of all values / Number of values
+Use:
+General average when data is balanced.
+Median:
+Middle value after arranging data.
+Use:
+Preferred when data contains outliers.
+Mode:
+Most frequently occurring value.
+Use:
+Useful for categorical data or repeated values.
+Viva:
+Q: Difference between mean and median?
+Ans:
+* Mean uses all values
+* Median is middle value and less affected by outliers
+3. Measures of Variability (Dispersion)
+Definition:
+These describe how spread out the data is.
+A) Minimum:
+Smallest value
+B) Maximum:
+Largest value
+C) Range:
+Range = Maximum - Minimum
+D) Variance:
+Average squared deviation from mean
+E) Standard Deviation:
+Square root of variance
+Purpose:
+Shows how far values are spread from the mean.
+Low SD → Data close to mean
+High SD → Data widely spread
+Viva:
+Q: Why is standard deviation important?
+Ans: It measures consistency and spread of data.
+Q: What does zero standard deviation mean?
+Ans: All values are identical.
+4. Numeric vs Categorical Variables
+Numeric Variables:
+Quantitative data:
+* Age
+* Income
+* Height
+* Salary
+Categorical Variables:
+Qualitative labels:
+* Gender
+* Department
+* Species
+5. Grouping by Categorical Variable
+Definition:
+Grouping numerical data according to categories.
+Example:
+Income grouped by Gender:
+* Male incomes
+* Female incomes
+Purpose:
+To compare statistical behavior across categories.
+Python Function:
+groupby()
+Example:
+df.groupby("Gender")["Income"].mean()
+Viva:
+Q: Why group data?
+Ans: To compare trends among different categories.
+Q: What is qualitative data?
+Ans: Non-numeric descriptive categories.
+6. Iris Dataset
+Definition:
+A famous dataset for classification introduced by Ronald Fisher.
+Features:
+* Sepal Length
+* Sepal Width
+* Petal Length
+* Petal Width
+* Species
+Species:
+* Iris-setosa
+* Iris-versicolor
+* Iris-virginica
+7. Why Iris Dataset is Used?
+* Clean dataset
+* Easy to understand
+* Good for statistical analysis
+* Popular for machine learning
+Viva:
+Q: How many species are in Iris dataset?
+Ans: Three species:
+Setosa, Versicolor, Virginica
+8. Species-wise Statistical Analysis
+Purpose:
+To compare flower measurements among species.
+Example:
+Setosa may have smaller petal length than Virginica.
+9. Percentile
+Definition:
+A percentile indicates the value below which a given percentage of observations fall.
+Examples:
+25th Percentile → Q1
+50th Percentile → Median
+75th Percentile → Q3
+Importance:
+* Understand distribution
+* Detect spread
+* Identify outliers
+Viva:
+Q: What is the 50th percentile?
+Ans: Median
+Q: Why use percentiles?
+Ans: To understand relative position in data.
+10. Common Python Functions
+mean() → Average
+median() → Middle value
+min() → Minimum
+max() → Maximum
+std() → Standard deviation
+describe() → Full summary statistics
+groupby() → Group data
+percentile() / quantile() → Percentiles
+11. describe() Function
+Provides:
+* Count
+* Mean
+* Std
+* Min
+* 25%
+* 50%
+* 75%
+* Max
+Viva:
+Q: Why use describe()?
+Ans: It gives quick overall statistical summary.
+12. Data Interpretation Example
+If Income:
+Mean = 50,000
+Median = 45,000
+Interpretation:
+Mean > Median suggests right-skewed distribution due to high-income outliers.
+13. Comparing Species in Iris Dataset
+Iris-setosa:
+Generally smaller petals
+Iris-versicolor:
+Moderate size
+Iris-virginica:
+Largest petals
+14. Important Practical Concepts
+Central Tendency:
+Shows “typical” value
+Variability:
+Shows “spread” of values
+Both together give complete understanding.
+15. Key Differences
+Mean:
+Sensitive to outliers
+Median:
+Robust to outliers
+Mode:
+Best for frequency
+16. Boxplot and Histogram
+Used for:
+* Visualizing distribution
+* Comparing categories
+* Spotting outliers
+Viva:
+Q: Which graph is useful for grouped comparison?
+Ans: Boxplot or bar chart
+17. Practical Flow
+1. Import pandas, numpy
+2. Load dataset
+3. Identify categorical + numerical variables
+4. Use groupby()
+5. Compute mean, median, min, max, std
+6. Use describe() for each Iris species
+7. Compare results
+18. Common Errors
+* Wrong column names
+* Mixing numeric and categorical variables
+* Not filtering species correctly
+* Using mean for categorical data
+* Ignoring missing values
+19. Important Viva Questions
+Q1: What is central tendency?
+Ans: It represents the center of a dataset.
+Q2: What is variability?
+Ans: It measures data spread.
+Q3: What is standard deviation?
+Ans: Measure of average spread from mean.
+Q4: Why group by category?
+Ans: To compare numerical trends across groups.
+Q5: What is percentile?
+Ans: Position below which a percentage of values lie.
+20. Advanced Viva Questions
+Q: Which is better for skewed data, mean or median?
+Ans: Median
+Q: Why use grouped statistics?
+Ans: To understand category-wise differences.
+Q: Why is Iris dataset popular?
+Ans: It is simple, balanced, and useful for learning statistics and classification.
+21. Golden Examiner Answers
+Why use descriptive statistics?
+Because it summarizes and simplifies data for easier understanding.
+Why use standard deviation?
+Because it shows how consistently data is distributed around the mean.
+Why compare species separately?
+Because each species may have distinct statistical characteristics.
+Final Tip:
+If mam asks:
+“Why did you use groupby()?”
+Best Answer:
+“I used groupby() to organize numerical values according to categories so that category-wise statistical comparison becomes easy.”
+Golden Viva Line:
+Descriptive statistics helps summarize, compare, and interpret data through measures of central tendency and variability for better analytical understanding.
